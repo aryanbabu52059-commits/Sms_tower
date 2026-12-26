@@ -1,0 +1,12 @@
+[phases.setup]
+nixPkgs = ["python311", "chromium", "glibcLocales"]
+
+[phases.install]
+cmds = [
+  "pip install --no-cache-dir -r requirements.txt",
+  "playwright install chromium",
+  "playwright install-deps chromium || true"
+]
+
+[start]
+cmd = "python sms_tower_bot.py"
